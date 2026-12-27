@@ -2,3 +2,4 @@ build/
 build-riscos/
 /magicamp
 /MagicAmp-RISCOS.zip
+*.o
