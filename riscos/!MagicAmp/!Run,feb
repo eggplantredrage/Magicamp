@@ -1,0 +1,8 @@
+| !Run for MagicAmp
+Set MagicAmp$Dir <Obey$Dir>
+IconSprites <MagicAmp$Dir>.!Sprites
+RMEnsure SharedUnixLibrary 1.07 RMLoad System:Modules.SharedULib
+RMEnsure SharedUnixLibrary 1.07 Error MagicAmp needs SharedUnixLibrary (install it with PackMan)
+IfThere System:Modules.DRenderer Then RMEnsure DigitalRenderer 0.55 RMLoad System:Modules.DRenderer
+WimpSlot -min 10240K -max 10240K
+Run <MagicAmp$Dir>.!RunImage %*0

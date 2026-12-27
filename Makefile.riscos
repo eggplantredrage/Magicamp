@@ -1,0 +1,27 @@
+# MagicAmp for RISC OS, cross-compiled on Linux with GCCSDK.
+#   export PATH=$PATH:/path/to/gccsdk/cross/bin
+#   make -f Makefile.riscos          -> MagicAmp-RISCOS.zip
+# VFP=0 builds without hardware floating point (slow, but runs anywhere).
+CROSS  ?= arm-unknown-riscos-
+VFP    ?= 1
+FP1    := -march=armv7-a -mfpu=vfp -mfloat-abi=softfp -mno-unaligned-access
+ALL    := -std=gnu99 -O2 -Wall $(FP$(VFP))
+B      := build-riscos
+OBJ    := $(patsubst %,$(B)/%.o,engine playlist skin text ui about plat_riscos decoders stb_vorbis miniz)
+APP    := $(B)/!MagicAmp
+
+MagicAmp-RISCOS.zip: $(B)/magicamp.elf
+	rm -rf '$(APP)' && cp -r 'riscos/!MagicAmp' '$(APP)' && mkdir -p '$(APP)/Skins'
+	cp skins/*.wsz '$(APP)/Skins/'
+	$(CROSS)strip $< -o $(B)/s.elf && elf2aif $(B)/s.elf '$(APP)/!RunImage,ff8'
+	python3 tools/rozip.py '$(APP)' $@
+$(B)/magicamp.elf: $(OBJ)
+	$(CROSS)gcc $(FP$(VFP)) -static -o $@ $^ -lm
+$(B)/%.o: src/%.c src/magicamp.h | $(B)
+	$(CROSS)gcc $(ALL) -c $< -o $@
+$(B)/%.o: third_party/%.c | $(B)
+	$(CROSS)gcc $(ALL) -w -c $< -o $@
+$(B):
+	mkdir -p $(B)
+clean:
+	rm -rf $(B) MagicAmp-RISCOS.zip

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MagicAmp
+Comment=Skinnable music player
+Exec=magicamp %F
+Icon=magicamp
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+MimeType=audio/mpeg;audio/ogg;audio/x-vorbis+ogg;audio/flac;audio/x-flac;audio/x-wav;audio/wav;audio/x-mpegurl;application/x-winamp-skin;
+StartupWMClass=MagicAmp
