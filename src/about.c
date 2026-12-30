@@ -103,7 +103,7 @@ static V shade_cube(V p, V n, float u, float v, int ax)
     if (m > .88f) { float g = .55f + .9f * beat + .6f * energy; return v3(c.x + .75f * g, c.y + .6f * g, c.z + 1.f * g); }
     if (ax == 2) {                                                   /* two faces show the spectrum */
         int i = (int)((u + .8f) * BANDS / 1.6f); float f = (u + .8f) * BANDS / 1.6f - (float)i, y = (v + .78f) / 1.56f;
-        if (u > -.8f && i < BANDS && f > .12f && f < .88f && y > 0 && y < .06f + .94f * lev[i] && fabsf(y * 12 - floorf(y * 12) - .5f) < .36f)
+        if (u > -.8f && i < BANDS && f > .12f && f < .88f && y > 0 && y < .06f + .94f * lev[i] && fabsf(y * 12 - (float)(int)(y * 12) - .5f) < .36f)
             return v3(.36f + y * .75f, 1.f - y * .3f, .74f - y * .5f);
         return v3(c.x * .35f, c.y * .35f, c.z * .4f);
     }
@@ -139,7 +139,7 @@ static V scene(V o, V d, float *dist, int *floor_)
         n = v3(0, 0, -1); u = p.x; v = p.y;
     } else if (t == tx) { n = v3(d.x > 0 ? -1.f : 1.f, 0, 0); u = p.z; v = p.y; }
     else { n = v3(0, d.y > 0 ? -1.f : 1.f, 0); u = p.x; v = p.z; *floor_ = d.y < 0; }
-    {   float fu = u * .9f + 50.5f, fv = v * .9f + 50, a = fabsf(fu - floorf(fu) - .5f), b = fabsf(fv - floorf(fv) - .5f), e = a > b ? a : b;
+    {   float fu = u * .9f + 50.5f, fv = v * .9f + 50, a = fabsf(fu - (float)(int)fu - .5f), b = fabsf(fv - (float)(int)fv - .5f), e = a > b ? a : b;
         int chk = ((int)fu + (int)fv) & 1; c = chk ? v3(.42f, .34f, .62f) : v3(.27f, .22f, .43f);
         if (!*floor_) c = v3(.32f, .27f, .5f);
         if (e > .465f) c = v3(c.x * .3f, c.y * .3f, c.z * .35f);     /* grooves between the panels */

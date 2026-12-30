@@ -10,6 +10,7 @@ magicamp: $(OBJ)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^ -lX11 -lXext -lasound -lpthread -lm
 build/%.o: src/%.c src/magicamp.h | build
 	$(CC) $(ALL) -c $< -o $@
+build/about.o: ALL += -O3 -ffast-math
 build/decoders.o: src/decoders.c | build
 	$(CC) -std=gnu99 $(CFLAGS) -w -c $< -o $@
 build/%.o: third_party/%.c | build

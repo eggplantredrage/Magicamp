@@ -114,13 +114,17 @@ static void open_at(int i, int behind)
     b[5] = b[6] = 0; b[7] = behind; r.r[1] = (int)b; swi(Wimp_OpenWindow, &r);
 }
 static int behind_of(int i) { int b[9]; _kernel_swi_regs r; b[0] = wnd[i]; r.r[1] = (int)b; swi(Wimp_GetWindowState, &r); return b[7]; }
+static void set_focus(int i)
+{ _kernel_swi_regs r; r.r[0] = wnd[i]; r.r[1] = -1; r.r[2] = r.r[3] = 0; r.r[4] = 1 << 25; r.r[5] = 0; swi(Wimp_SetCaretPosition, &r); }
 void plat_move(int i, int x, int y, int w, int h, int visible)
 {
     _kernel_swi_regs r; int b[1], size = w != ww[i] || h != wh_[i];
     wx[i] = x; wy[i] = y; ww[i] = w; wh_[i] = h;
     if (!visible) { if (shown[i]) { b[0] = wnd[i]; r.r[1] = (int)b; swi(Wimp_CloseWindow, &r); } shown[i] = 0; return; }
     if (size || !shown[i]) update_sprite(i);
-    open_at(i, shown[i] ? behind_of(i) : -1); shown[i] = 1;
+    {   int was = shown[i];
+        open_at(i, was ? behind_of(i) : -1); shown[i] = 1;
+        if (!was && i == W_ABOUT) set_focus(i); }          /* so that Escape closes it */
 }
 void plat_shape(int i, const unsigned char *m, int w, int h) { (void)i; (void)m; (void)w; (void)h; }  /* Wimp windows are rectangles */
 static void to_front(void) { int i; for (i = W_COUNT - 1; i >= 0; i--) if (shown[i]) open_at(i, -1); }
@@ -128,8 +132,6 @@ void plat_ontop(int on) { if (on) to_front(); }
 static void hide_all(void)
 { int i; _kernel_swi_regs r; for (i = 0; i < W_COUNT; i++) if (shown[i]) { int b = wnd[i]; r.r[1] = (int)&b; swi(Wimp_CloseWindow, &r); shown[i] = 0; } }
 void plat_minimise(void) { hide_all(); }           /* click the icon bar icon to come back */
-static void set_focus(int i)
-{ _kernel_swi_regs r; r.r[0] = wnd[i]; r.r[1] = -1; r.r[2] = r.r[3] = 0; r.r[4] = 1 << 25; r.r[5] = 0; swi(Wimp_SetCaretPosition, &r); }
 
 /* --------------------------------------------------------------- menus */
 static void latin1(char *o, int cap, const char *s)

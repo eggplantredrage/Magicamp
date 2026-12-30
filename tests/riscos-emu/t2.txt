@@ -1,0 +1,48 @@
+wait 30
+drop 150 400 HostFS::Test.$.Music
+wait 40
+shot /tmp/f1.png
+down 110 156
+up 110 156
+wait 150
+down 135 137     # seek near the middle
+move 200 137
+up 200 137
+wait 100
+down 175 156     # next
+up 175 156
+wait 150
+down 175 156
+up 175 156
+wait 150
+down 175 156
+up 175 156
+wait 150
+menu 200 100
+pick About MagicAmp
+wait 200
+shot /tmp/f2.png
+key 27
+wait 20
+menu 200 100
+pick Size 2x
+wait 30
+drop 100 100 HostFS::Test.$.aqua/wsz
+wait 50
+down 300 70      # drag all three
+move 500 40
+move 600 20
+up 600 20
+wait 30
+shot /tmp/f3.png
+menu 420 60
+pick Skins...
+wait 5
+pick XMMS-Turquoise
+wait 30
+wheel 1
+wait 20
+shot /tmp/f4.png
+bar
+wait 10
+quit

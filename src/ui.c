@@ -19,6 +19,11 @@ static char skin_path[PATHMAX], title[640], msg[128]; static int msg_ms;
 static int scroll_px, scroll_ms, vis_ms, blink_ms;
 static float bar[19], peak[19], peak_v[19];
 static int pl_top, pl_anchor;
+#ifdef __riscos__
+#define ABOUT_MS 50         /* leave time for the rest of the desktop */
+#else
+#define ABOUT_MS 30
+#endif
 
 /* what the mouse is holding */
 enum { H_NONE, H_MOVE, H_VOL, H_BAL, H_POS, H_EQ, H_SCROLL, H_SIZE, H_PLDRAG, H_PLMENU, H_BTN };
@@ -861,7 +866,7 @@ void ui_tick(unsigned ms)
     else memset(peak, 0, sizeof peak), memset(bar, 0, sizeof bar);
     if (win[W_ABOUT].open) {
         static unsigned acc; acc += ms;
-        if (acc >= 30) { about_tick(acc / 1000.f, st == ST_PLAY); acc = 0; dirty(W_ABOUT); }
+        if (acc >= ABOUT_MS) { about_tick(acc / 1000.f, st == ST_PLAY); acc = 0; dirty(W_ABOUT); }
     }
     t = (int)eng_pos(); if (t != last_t) { last_t = t; dirty(W_MAIN); dirty(W_PL); }
 #ifdef __riscos__

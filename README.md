@@ -44,15 +44,22 @@ AUTO on the equalizer remembers EQ settings for each song.
 
 ## RISC OS
 
-    export PATH=$PATH:/path/to/gccsdk/cross/bin
-    make -f Makefile.riscos          # makes MagicAmp-RISCOS.zip
+Needs RISC OS 5 with a VFP unit: any Raspberry Pi. Unpack `MagicAmp-RISCOS.zip`
+on the RISC OS machine (so the filetypes survive) and double-click `!MagicAmp`.
+Click its icon bar icon to bring the windows up, and drag music, folders,
+playlists or skins in from the Filer. Menu opens the menu.
 
-Unpack the zip on the RISC OS machine so the filetypes survive. It needs
-SharedUnixLibrary and the DRenderer sound module. If it crashes at start-up,
-try `make -f Makefile.riscos clean` and then `VFP=0`.
+To build it, with GCCSDK (github.com/riscos-dot-info/gccsdk) on your PATH:
 
-**Status:** this front end has only been run against the mock desktop in
-`tests/mock`, never on RISC OS or with GCCSDK. Expect some fixing.
+    make -f Makefile.riscos
+
+Add `MODULES=folder` to bundle `SharedULib,ffa` and `DRenderer,ffa`. Without
+them the target needs SharedUnixLibrary and DRenderer in `!System`, which
+PackMan installs.
+
+**Status:** the compiled program has been run on an emulated ARM processor with
+the real modules and a simulated desktop (`tests/riscos-emu`), but not yet on a
+real RISC OS machine.
 
 Known limits there: windows are always rectangular, and there is no audio
 thread, so a program that hogs the desktop for over 0.3 s interrupts the sound

@@ -1,11 +1,11 @@
-# MagicAmp for RISC OS, cross-compiled on Linux with GCCSDK.
+# MagicAmp for RISC OS, cross-compiled on Linux with GCCSDK (GCC 4.7.4).
 #   export PATH=$PATH:/path/to/gccsdk/cross/bin
-#   make -f Makefile.riscos          -> MagicAmp-RISCOS.zip
-# VFP=0 builds without hardware floating point (slow, but runs anywhere).
+#   make -f Makefile.riscos [MODULES=folder]     -> MagicAmp-RISCOS.zip
+# MODULES: folder holding SharedULib,ffa and DRenderer,ffa to bundle (optional)
 CROSS  ?= arm-unknown-riscos-
-VFP    ?= 1
-FP1    := -march=armv7-a -mfpu=vfp -mfloat-abi=softfp -mno-unaligned-access
-ALL    := -std=gnu99 -O2 -Wall $(FP$(VFP))
+# ARM11 + VFP runs on every Raspberry Pi; needs GCCSDK's softfp/vfp libraries
+FP     := -mfpu=vfp -mfloat-abi=softfp -mno-unaligned-access
+ALL    := -std=gnu99 -O2 -Wall $(FP)
 B      := build-riscos
 OBJ    := $(patsubst %,$(B)/%.o,engine playlist skin text ui about plat_riscos decoders stb_vorbis miniz)
 APP    := $(B)/!MagicAmp
@@ -13,10 +13,13 @@ APP    := $(B)/!MagicAmp
 MagicAmp-RISCOS.zip: $(B)/magicamp.elf
 	rm -rf '$(APP)' && cp -r 'riscos/!MagicAmp' '$(APP)' && mkdir -p '$(APP)/Skins'
 	cp skins/*.wsz '$(APP)/Skins/'
+	cp LICENSE '$(APP)/Licence,fff'
+	$(if $(MODULES),cp -r '$(MODULES)' '$(APP)/Modules')
 	$(CROSS)strip $< -o $(B)/s.elf && elf2aif $(B)/s.elf '$(APP)/!RunImage,ff8'
 	python3 tools/rozip.py '$(APP)' $@
 $(B)/magicamp.elf: $(OBJ)
-	$(CROSS)gcc $(FP$(VFP)) -static -o $@ $^ -lm
+	$(CROSS)gcc $(FP) -static -o $@ $^ -lm
+$(B)/about.o: ALL += -O3 -ffast-math
 $(B)/%.o: src/%.c src/magicamp.h | $(B)
 	$(CROSS)gcc $(ALL) -c $< -o $@
 $(B)/%.o: third_party/%.c | $(B)
