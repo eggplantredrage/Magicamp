@@ -44,7 +44,8 @@ AUTO on the equalizer remembers EQ settings for each song.
 
 ## RISC OS
 
-Needs RISC OS 5 with a VFP unit: any Raspberry Pi. Unpack `MagicAmp-RISCOS.zip`
+Needs RISC OS 5 with a VFP unit: any Raspberry Pi. Unpack
+[`MagicAmp-RISCOS.zip`](downloads/MagicAmp-RISCOS.zip)
 on the RISC OS machine (so the filetypes survive) and double-click `!MagicAmp`.
 Click its icon bar icon to bring the windows up, and drag music, folders,
 playlists or skins in from the Filer. Menu opens the menu.
